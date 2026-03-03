@@ -1,0 +1,155 @@
+[
+    {
+        "label": "FastAPI",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Request",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "HTTPException",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "HTMLResponse",
+        "importPath": "fastapi.responses",
+        "description": "fastapi.responses",
+        "isExtraImport": true,
+        "detail": "fastapi.responses",
+        "documentation": {}
+    },
+    {
+        "label": "Jinja2Templates",
+        "importPath": "fastapi.templating",
+        "description": "fastapi.templating",
+        "isExtraImport": true,
+        "detail": "fastapi.templating",
+        "documentation": {}
+    },
+    {
+        "label": "BaseModel",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "Field",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "AutoTokenizer",
+        "importPath": "transformers",
+        "description": "transformers",
+        "isExtraImport": true,
+        "detail": "transformers",
+        "documentation": {}
+    },
+    {
+        "label": "AutoModelForSequenceClassification",
+        "importPath": "transformers",
+        "description": "transformers",
+        "isExtraImport": true,
+        "detail": "transformers",
+        "documentation": {}
+    },
+    {
+        "label": "torch",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "torch",
+        "description": "torch",
+        "detail": "torch",
+        "documentation": {}
+    },
+    {
+        "label": "torch.nn.functional",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "torch.nn.functional",
+        "description": "torch.nn.functional",
+        "detail": "torch.nn.functional",
+        "documentation": {}
+    },
+    {
+        "label": "logging",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "logging",
+        "description": "logging",
+        "detail": "logging",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "TextInput",
+        "kind": 6,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "class TextInput(BaseModel):\n    text: str = Field(..., min_length=1, max_length=500, description=\"The text to analyze\")\n@app.get(\"/\", response_class=HTMLResponse)\nasync def home(request: Request):\n    return templates.TemplateResponse(\"index.html\", {\"request\": request})\n@app.post(\"/predict\")\nasync def predict(input: TextInput):\n    if model is None or tokenizer is None:\n        raise HTTPException(status_code=500, detail=\"Model not loaded. Check server logs.\")\n    try:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "logger",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "logger = logging.getLogger(__name__)\napp = FastAPI(title=\"Sarcasm Detector API\")\ntemplates = Jinja2Templates(directory=\"templates\")\n# Load model and tokenizer\nMODEL_PATH = \"sarcasm_model\"\ntry:\n    if not os.path.exists(MODEL_PATH):\n        logger.error(f\"Model path '{MODEL_PATH}' not found.\")\n        model = None\n        tokenizer = None",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "app = FastAPI(title=\"Sarcasm Detector API\")\ntemplates = Jinja2Templates(directory=\"templates\")\n# Load model and tokenizer\nMODEL_PATH = \"sarcasm_model\"\ntry:\n    if not os.path.exists(MODEL_PATH):\n        logger.error(f\"Model path '{MODEL_PATH}' not found.\")\n        model = None\n        tokenizer = None\n    else:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "templates",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "templates = Jinja2Templates(directory=\"templates\")\n# Load model and tokenizer\nMODEL_PATH = \"sarcasm_model\"\ntry:\n    if not os.path.exists(MODEL_PATH):\n        logger.error(f\"Model path '{MODEL_PATH}' not found.\")\n        model = None\n        tokenizer = None\n    else:\n        # Load model and tokenizer",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "MODEL_PATH",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "MODEL_PATH = \"sarcasm_model\"\ntry:\n    if not os.path.exists(MODEL_PATH):\n        logger.error(f\"Model path '{MODEL_PATH}' not found.\")\n        model = None\n        tokenizer = None\n    else:\n        # Load model and tokenizer\n        model = AutoModelForSequenceClassification.from_pretrained(MODEL_PATH)\n        tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH)",
+        "detail": "app",
+        "documentation": {}
+    }
+]
