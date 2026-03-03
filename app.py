@@ -23,7 +23,7 @@ try:
         model = None
         tokenizer = None
     else:
-        # Load model and tokenizer
+        
         model = AutoModelForSequenceClassification.from_pretrained(MODEL_PATH)
         tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH)
         logger.info("Model and tokenizer loaded successfully.")
